@@ -149,8 +149,8 @@ impl Parser {
                     if let Some(c) = input.chars().next() {
                         prefix = c;
                         output.push(c);
+                        input = &input[c.len_utf8()..];
                     }
-                    input = &input[1..];
                 }
             }
         }

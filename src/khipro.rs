@@ -768,8 +768,8 @@ impl KhiproPhonetic {
             } else {
                 if let Some(c) = input.chars().next() {
                     output.push(c);
+                    input = &input[c.len_utf8()..];
                 }
-                input = &input[1..];
                 state = State::Init;
             }
         }
@@ -931,5 +931,13 @@ mod tests {
             "আমাদের ভালোবাসা হয়ে গেল ঘাস, খেয়ে গেল গরু আর দিয়ে গেল বাঁশ",
             p.convert("amader valwbasa hoye gel ghas, kheye gel goru ar diye gelo ba/sh")
         );
+    }
+
+    #[test]
+    fn test_khipro_non_ascii_passes_through() {
+        let p = KhiproPhonetic::new();
+        assert_eq!(p.convert("৳"), "৳");
+        assert_eq!(p.convert("é😀amar"), "é😀আমার");
+        assert_eq!(p.convert("amar বাংলা"), "আমার বাংলা");
     }
 }
