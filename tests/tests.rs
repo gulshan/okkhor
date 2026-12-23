@@ -477,3 +477,12 @@ fn basic_test8() {
     assert_eq!("", p.convert("`"));
     assert_eq!("ব্ধ", p.convert("bdh"));
 }
+
+#[test]
+fn non_ascii_passes_through() {
+    let p = Parser::new_phonetic();
+    assert_eq!("৳৫০০", p.convert("৳500"));
+    assert_eq!("চাফé 😀", p.convert("café 😀"));
+    assert_eq!("আমি বাংলা", p.convert("ami বাংলা"));
+    assert_eq!("আমি’ জাই", p.convert("ami’ jai"));
+}
